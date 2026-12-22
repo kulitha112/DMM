@@ -1,0 +1,80 @@
+#event-highlights {padding-block:clamp(40px,5vw,76px)}
+#events-title {text-align:center;margin:0 0 30px;text-wrap:balance}
+#events-title span {color:#79001e}
+.event-player {
+  width:min(100%,960px);
+  margin:auto;
+  aspect-ratio:16/9;
+  overflow:hidden;
+  border-radius:16px;
+  background:#330915;
+  box-shadow:0 14px 34px #41061920;
+}
+.event-player :is(a,iframe,img) {width:100%;height:100%;border:0;display:block}
+.event-player a {position:relative}
+.event-player img {object-fit:cover}
+.event-player .erp-play {position:absolute;top:50%;left:50%;translate:-50% -50%}
+.event-player a:focus-visible {outline:4px solid #ffdf70;outline-offset:-5px}
+@media(prefers-reduced-motion:no-preference){
+  .event-player img {transition:transform .5s ease}
+  .event-player a:is(:hover,:focus-visible) img {transform:scale(1.04)}
+}
+.dmm-footer {
+  background: #660000;
+  color: white;
+  padding: 0;
+  font: 14px/24px Arial, sans-serif;
+}
+.footer-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr 2fr;
+  gap: 30px;
+  width: min(1140px, 95%);
+  margin: auto;
+}
+.dmm-footer h3 {
+  font: 400 24px/1.1 Arial, sans-serif;
+  letter-spacing: normal;
+  margin: 0 0 20px;
+}
+.dmm-footer ul {list-style: none; padding: 0}
+.dmm-footer li + li {border-top: 1px solid #ffffffcc}
+.dmm-footer a {color: #ffff00}
+.dmm-footer a:hover {text-decoration: underline}
+.news-list li {padding: 5px 0}
+.news-list li:first-child {padding-top: 0}
+.news-list small {display: block}
+.quick-links a {display: block; padding: 8px 0}
+.quick-links a::before {content: "›"; margin-right: 14px}
+.dmm-footer dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 7px;
+  margin: 10px 5% 18px;
+  text-align: right;
+}
+.dmm-footer dt {text-align: left}
+.dmm-footer .snapshot {display: block; margin: -12px 0 0 5%}
+.dmm-footer .online {
+  border-block: 1px solid #ffffffcc;
+  text-align: center;
+  padding: 14px;
+  font-size: 12px;
+}
+.online strong, .online b {display: block; font-size: 24px}
+.dmm-footer .copyright {background: #3f4596; text-align: center; padding: 20px}
+@media (max-width: 1199px) {
+  .footer-columns {max-width: 940px}
+}
+@media (max-width: 991px) {
+  .footer-columns {grid-template-columns: repeat(2, 1fr); max-width: 720px}
+}
+@media (max-width: 767px) {
+  .footer-columns {
+    grid-template-columns: 1fr;
+    width: 88%;
+    padding-block: 32px;
+  }
+  .footer-columns h3 {margin-bottom: 14px}
+  .quick-links a {padding-block: 10px}
+}

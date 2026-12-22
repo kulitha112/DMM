@@ -1,0 +1,89 @@
+.dps {padding-block:clamp(44px,5vw,80px);color:#440d19}
+.dps h2 {text-align:center;margin:0 0 32px;color:#690019}
+.dps-grid {display:grid;grid-template-columns:45fr 55fr;gap:clamp(24px,4vw,64px);align-items:center}
+.dps-copy {padding:24px;background:#fcf0ef;border-left:3px solid #790022}
+.dps-copy p {line-height:1.62;margin-bottom:18px}
+
+.dps-open {background:#720020;color:white;border-radius:24px;padding:12px 21px;font-weight:700}
+.dps dialog {width:min(94vw,1000px);padding:0;border:0;border-radius:12px;color:#59021a}
+.dps dialog::backdrop {background:#230810b5}
+.dps dialog header {display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:#faf6ef}
+.dps dialog h3 {font-size:clamp(17px,2vw,26px)}
+.dps dialog button {padding:8px 14px;text-decoration:underline}
+.dps-sheet {max-height:72dvh;overflow:auto}
+.dps-sheet img {width:100%;cursor:zoom-in}
+
+.dps dialog.expanded img {width:180%;min-width:960px;max-width:none}
+.dps dialog .zoom {margin-left:auto;white-space:nowrap}
+.dps-path {min-width:0;align-self:start}
+.stairs {display:flex;flex-direction:column-reverse;position:relative;gap:12px}
+.step {width:67%;position:relative;--tone:#a3364a;--delay:0s}
+.year-2 {align-self:center;--tone:#89001b;--delay:1.6s}
+.year-3 {align-self:end;--tone:#570018;--delay:3.5s}
+.role {display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:#62021b}
+.role i {
+  width:16px;height:36px;margin:5px 0 5px 9px;
+  background:url('../assets/dps-path.png') -17px -84px / 180px auto no-repeat;
+  mix-blend-mode:multiply;
+}
+.year-2 i {background-position:-75px -39px;height:34px;width:13px}
+.year-3 i {background-position:-126px 0;height:32px}
+.tread {background:var(--tone);color:white;padding:12px 18px 16px;border-radius:4px 16px 4px 4px;position:relative}
+.tread small {font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#fff0b7;font-weight:700}
+.tread h3 {margin:0 0 10px;font-size:clamp(20px,1.8vw,25px);line-height:1.3}
+.tread div,.fork {display:flex;gap:8px}
+.stairs button {padding:7px 12px;border-radius:24px;font-weight:600;font-size:14px;border:1px solid #ffffff88}
+.stairs button:is(:hover,[aria-pressed=true]) {background:#ffe18a;color:#51001b}
+.fork {align-self:end;width:67%;align-items:center;justify-content:space-between;background:linear-gradient(#c29328,#c29328) center/100% 2px no-repeat}
+.fork button {background:#f8df9a;border-color:#bc8426}
+.fork button:last-child {background:white}
+.fork button:is(:hover,[aria-expanded=true]) {background:#65142a;color:white}
+.tread:before {content:'';position:absolute;bottom:0;left:0;width:4px;height:calc(100% + 42px);background:#e3b033;transform-origin:bottom}
+.year-3 .tread:before {height:calc(100% + 34px)}
+#dps-info {
+  padding: 14px 18px;
+  background: #fff7e2;
+  font-size: 15px;
+}
+.semester-lists {
+  display: grid;
+  padding: 10px 12px;
+  background: #fcf5f3;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.semester-lists ul {
+  grid-area: 1 / 1;
+  padding-left: 20px;
+}
+.semester-lists ul[hidden] {
+  display: block;
+  visibility: hidden;
+}
+.semester-lists li::marker {color: #9c5812}
+@media(prefers-reduced-motion:no-preference){
+  .climbing .tread:before {animation:rise-dps 1.5s var(--delay) backwards}
+  .climbing .tread {animation:light-dps 1.5s var(--delay)}
+  .climbing .year-3 .role {animation:light-dps 1.5s 4s}
+  #dps-info, .semester-lists ul:not([hidden]) {animation:show-dps .24s}
+}
+@keyframes rise-dps {from{transform:scaleY(0)}}
+@keyframes light-dps {65%{box-shadow:0 0 20px #edb02488}}
+@keyframes show-dps {from{opacity:.45;transform:translateY(4px)}}
+@media(max-width:1100px){
+ .step,.fork {width:82%}
+ .stairs button {padding:8px;font-size:13px}
+}
+@media(max-width:900px){
+ .dps-grid {grid-template-columns:1fr}
+ .dps-path {width:min(100%,580px);margin:auto}
+}
+@media(max-width:480px){
+ .step,.fork {width:92%}
+ .tread {padding-inline:12px}
+ .dps dialog header {padding:10px}
+ .dps dialog button {padding:6px}
+}
+
+
+

@@ -1,0 +1,73 @@
+#strategic-partners {
+  overflow: hidden;
+  text-align: center;
+  padding-block: clamp(44px,5vw,76px) 28px;
+  background: radial-gradient(ellipse at 50% 115%, #913449, transparent 68%),
+              linear-gradient(115deg, #310910, #600018 55%, #3b0912);
+  color: white;
+}
+#partners-heading {margin: 0 0 16px; text-wrap: balance}
+#partners-heading span {color: #ffe08a}
+#strategic-partners .wrap p:not(.kicker) {
+  margin: auto;
+  max-width: 74ch;
+  color: #fff2ed;
+  text-wrap: balance;
+  line-height: 1.7;
+}
+.partner-ring {
+  --card: clamp(160px, 18vw, 270px);
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: calc(var(--card) * .6 + 108px);
+  padding: 0;
+  list-style: none;
+  perspective: 1100px;
+  isolation: isolate;
+}
+.partner-ring::before {
+  content: "";
+  position: absolute;
+  width: 124%;
+  height: 95%;
+  bottom: 10%;
+  border-radius: 50%;
+  border-bottom: 1px solid #ffdb8070;
+  box-shadow: 0 9px 0 -8px #ffdb8033;
+}
+.partner-ring li {
+  grid-area: 1/1;
+  width: var(--card);
+  aspect-ratio: 1.8;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 14px 28px #20010b40;
+  transform: translate3d(var(--x),var(--y),var(--z)) rotateY(var(--angle));
+  opacity: var(--alpha,0);
+}
+.partner-ring.ready li {
+  transition: transform 900ms cubic-bezier(.35,.05,.2,1), opacity 650ms ease;
+}
+.partner-ring li span {
+  display: block;
+  width: min(82%,calc(var(--width) * .225%));
+  aspect-ratio: var(--width) / 178;
+  overflow: hidden;
+}
+.partner-ring img {
+  max-width: none;
+  width: calc(160000% / var(--width));
+  transform: translateX(calc(var(--left) * -.0625%));
+}
+@media (max-width: 760px) {
+  .partner-ring {--card: clamp(150px,42vw,220px)}
+  #strategic-partners .wrap p:not(.kicker) {font-size: 15px}
+}
+@media (prefers-reduced-motion: reduce) {
+  .partner-ring {display:flex;flex-wrap:wrap;justify-content:center;height:auto;gap:12px;margin:28px auto;width:94%}
+  .partner-ring li {transform:none;opacity:1;width:min(43vw,200px)}
+  .partner-ring::before {display:none}
+}

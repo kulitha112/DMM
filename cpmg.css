@@ -1,0 +1,66 @@
+#cpmg {
+  padding:clamp(42px,5vw,80px) 0;
+  background:radial-gradient(circle at 82% 60%,#fae7b3,transparent 31%),linear-gradient(115deg,#f9ede8,#fffaf1 55%);
+  color:#650017;
+}
+#cpmg h2 {text-align:center;margin:0 0 42px;text-wrap:balance;color:#321419}
+#cpmg h2 span {color:#870020}
+.formula {display:grid;grid-template-columns:1fr 9% 1.1fr 9% .93fr;align-items:center}
+.formula>div {display:grid;grid-template-rows:1fr 1fr;gap:16px;position:relative}
+.formula div a {
+  display:flex;align-items:center;gap:14px;padding:18px 7%;min-height:112px;
+  border-radius:18px;border:1px solid white;background:#ffffffc9;
+  box-shadow:0 8px 24px #56251d0d;line-height:1.35;font-weight:700;
+  transition:background .3s,box-shadow .3s,opacity .3s;
+}
+.formula .routes a {flex-direction:column;justify-content:center;gap:3px;background:linear-gradient(120deg,#600017,#930021);color:white;font-size:14px;font-weight:600}
+.routes strong {font-size:clamp(20px,1.8vw,26px);letter-spacing:-.035em}
+.formula svg {width:30px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.formula b,.join {display:grid;place-items:center;font-size:24px;position:relative}
+.formula b {position:absolute;left:50%;top:50%;translate:-50% -50%;width:36px;height:36px;border-radius:50%;background:#ffe28b;line-height:1;border:3px solid #fff9ef}
+.routes b {font-size:12px}
+.join:before,.join:after {content:"";position:absolute;width:32%;height:2px;left:0;background:#ca9428;transform-origin:left}
+.join:after {left:68%}
+.award {position:relative;display:grid;place-items:center;aspect-ratio:1;background:white;border:2px solid #ce9e38;border-radius:50%;box-shadow:0 12px 32px #87460920;cursor:zoom-in}
+.award:before {content:"";position:absolute;inset:7px;border:1px dashed #d2a141;border-radius:50%}
+/* Display the wordmark within the unchanged original diagram. */
+.award span {width:80%;aspect-ratio:2.45;overflow:hidden}
+.award img {width:303%;max-width:none;transform:translate(-61%,-40%)}
+.formula div a:is(:hover,:focus-visible),.formula:has(.routes a:is(:hover,:focus-visible)) :is(.diplomas a,.award) {box-shadow:0 0 0 2px #d3a23d,0 8px 28px #b78b2840}
+.routes:has(a:is(:hover,:focus-visible)) a:not(:hover,:focus-visible) {opacity:.74}
+@media(max-width:900px){
+  .formula {grid-template-columns:1fr;max-width:420px;margin:auto}
+  .formula div a {min-height:90px}
+  .join {height:64px}
+  .join:before,.join:after {width:2px;height:24%;left:50%;top:0}
+  .join:after {top:76%}
+  .award {width:225px;justify-self:center}
+  #cpmg h2 {margin-bottom:26px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .revealed .routes a {animation:qualify .7s ease-out backwards}
+  .revealed .join:before,.revealed .join:after {animation:connect .8s .7s backwards,shine 6s 5s infinite}
+  .revealed .diplomas a {animation:qualify .75s 1.5s backwards}
+  .revealed .diplomas a:last-child {animation-delay:2.2s}
+  .revealed .join:last-of-type:before,.revealed .join:last-of-type:after {animation-delay:3s,7s}
+  .revealed .award {animation:qualify 1s 3.8s backwards}
+  .revealed .award:before {animation:orbit 60s linear infinite}
+}
+@keyframes qualify {from{opacity:.5;scale:.92}70%{box-shadow:0 0 30px #e4b53e99}}
+@keyframes connect {from{transform:scale(0)}}
+@keyframes shine {12%{background:#ffd63d;box-shadow:0 0 9px #efb300}24%{box-shadow:none}}
+@keyframes orbit {to{rotate:360deg}}
+
+.cpmg-description {
+  margin-top:clamp(28px,3vw,46px);
+  padding-top:clamp(20px,2vw,32px);
+  border-top:1px solid #66000030;
+  display:grid;
+  grid-template-columns:28% 1fr;
+  gap:3%;
+}
+.cpmg-description h3 {margin:0;line-height:1.25;font-size:clamp(24px,2.3vw,32px)}
+main #cpmg .cpmg-description p:not(.kicker) {max-width:none;color:#422e2b;line-height:1.75}
+@media(max-width:900px){
+  .cpmg-description {grid-template-columns:1fr;gap:12px}
+}

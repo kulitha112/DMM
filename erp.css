@@ -1,0 +1,96 @@
+#enterprise-resource-planning {
+  padding-block: clamp(40px,5vw,76px);
+  background: linear-gradient(#faf3ef, #fffaf6);
+  border-top: 1px solid #efdfd6;
+  text-align: center;
+}
+#erp-title {margin: 0 0 24px; text-wrap: balance}
+#erp-title span {color: #79001e}
+#erp-title::after {
+  content: "";
+  display: block;
+  margin: 22px auto;
+  width: 68px;
+  height: 3px;
+  background: #d3a331;
+}
+#enterprise-resource-planning .erp-copy p:not(.kicker) {
+  max-width: none;
+  font-size: clamp(16px,1.25vw,18px);
+  line-height: 1.75;
+  color: #493838;
+  text-wrap: pretty;
+}
+.erp-copy p + p {margin-top: 16px}
+.erp-media {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  margin-top: 32px;
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 32px #54122610;
+}
+.erp-film a, .erp-partners {
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.erp-film a {
+  aspect-ratio: 16/9;
+  background: url('../assets/erp-anniversary.jpg') center / cover #420516;
+  color: white;
+}
+.erp-film img, .erp-film a::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.erp-film img {opacity: 0}
+.erp-film img.loaded {opacity: 1}
+.erp-film a::after {
+  content: "";
+  background: linear-gradient(transparent 40%,#17040bde);
+}
+.erp-film strong {
+  position: absolute;
+  bottom: 7%;
+  left: 5%;
+  right: 5%;
+  text-align: left;
+  font-size: clamp(14px,1.6vw,22px);
+  line-height: 1.25;
+  z-index: 1;
+}
+.erp-play {
+  display: grid;
+  place-items: center;
+  width: clamp(54px,6vw,80px);
+  aspect-ratio: 1.42;
+  background: #e00000;
+  border-radius: 24%;
+  z-index: 1;
+}
+.erp-play::before {
+  content: "";
+  border: 10px solid transparent;
+  border-left: 17px solid white;
+  border-right: 0;
+  margin-left: 4px;
+}
+.erp-partners {cursor: zoom-in}
+.erp-partners picture {width: 68%}
+.erp-partners img {width: 100%}
+.erp-media a:focus-visible {outline: 3px solid #d9ac37;outline-offset: -4px}
+@media (prefers-reduced-motion:no-preference) {
+  .erp-play, .erp-partners picture {transition: transform .3s ease}
+  .erp-media a:is(:hover,:focus-visible) :is(.erp-play,picture) {transform: scale(1.05)}
+}
+@media (max-width:760px) {
+  .erp-media {grid-template-columns: 1fr}
+  .erp-partners picture {width: 96%;margin-top: 6%}
+}
+
